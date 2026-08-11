@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ai-presales-solution-agent"
+version = "0.1.0"
+description = "A locally runnable AI presales solution advisor built with LangGraph, hybrid RAG, MCP, FastAPI and measurable evals."
+readme = "README.md"
+requires-python = ">=3.11,<3.15"
+license = { text = "MIT" }
+authors = [{ name = "Agent Project for AI Beginners contributors" }]
+dependencies = [
+  "fastapi>=0.116,<1",
+  "langgraph>=1.0,<2",
+  "mcp>=2.0,<3",
+  "openai>=2.0,<3",
+  "prometheus-client>=0.22,<1",
+  "pydantic>=2.11,<3",
+  "pydantic-settings>=2.10,<3",
+  "uvicorn[standard]>=0.35,<1",
+]
+
+[project.optional-dependencies]
+multi-provider = ["litellm>=1.75,<2"]
+dev = [
+  "httpx>=0.28,<1",
+  "mypy>=1.17,<2",
+  "pytest>=8.4,<10",
+  "pytest-asyncio>=1.1,<2",
+  "ruff>=0.12,<1",
+]
+
+[project.scripts]
+presales-agent = "presales_agent.cli:main"
+presales-mcp = "presales_agent.mcp_server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/presales_agent"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_ignores = false
+ignore_missing_imports = true
